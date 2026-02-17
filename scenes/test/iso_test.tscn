@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvr0r0y1t5ygl"]
+
+[ext_resource type="Script" path="res://scenes/test/iso_test.gd" id="1_test"]
+
+[node name="IsoTest" type="Node2D"]
+script = ExtResource("1_test")

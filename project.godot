@@ -1,0 +1,45 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Automation Evolution"
+run/main_scene="res://scenes/test/iso_test.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameData="*res://scripts/autoload/game_data.gd"
+TerrainManager="*res://scripts/autoload/terrain_manager.gd"
+WaterSystem="*res://scripts/autoload/water_system.gd"
+LightingSystem="*res://scripts/autoload/lighting_system.gd"
+DayNight="*res://scripts/autoload/day_night.gd"
+BuildingPlacer="*res://scripts/autoload/building_placer.gd"
+PlayerController="*res://scripts/autoload/player_controller.gd"
+DebugManager="*res://scripts/autoload/debug_manager.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
