@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3d1t0rm4p"]
+
+[ext_resource type="Script" path="res://scenes/editor/map_editor.gd" id="1_editor"]
+
+[node name="MapEditor" type="Node2D"]
+script = ExtResource("1_editor")

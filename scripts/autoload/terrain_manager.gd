@@ -280,3 +280,52 @@ func paint_terrain_features() -> void:
 				feature_count += 1
 
 	print("  Terrain features: %d path tiles" % feature_count)
+
+func load_map(data: Dictionary) -> void:
+	## Load a map from editor-saved JSON data.
+	# Clear existing state
+	water_cells.clear()
+	water_set.clear()
+	terrain_height_map.clear()
+	_tile_map.clear()
+	for layer in _elevation_layers:
+		layer.clear()
+
+	# Ground tiles
+	var ground: Dictionary = data.get("ground_tiles", {})
+	for key in ground:
+		var parts := (key as String).split(",")
+		var cell := Vector2i(int(parts[0]), int(parts[1]))
+		var atlas_arr: Array = ground[key]
+		var atlas := Vector2i(int(atlas_arr[0]), int(atlas_arr[1]))
+		_tile_map.set_cell(cell, _source_id, atlas)
+
+	# Elevation tiles
+	var elev_data: Dictionary = data.get("elevation_tiles", {})
+	for level_str in elev_data:
+		var level := int(level_str)
+		var layer := _get_elevation_layer(level)
+		var tiles: Dictionary = elev_data[level_str]
+		for key in tiles:
+			var parts := (key as String).split(",")
+			var cell := Vector2i(int(parts[0]), int(parts[1]))
+			var atlas_arr: Array = tiles[key]
+			var atlas := Vector2i(int(atlas_arr[0]), int(atlas_arr[1]))
+			layer.set_cell(cell, _source_id, atlas)
+
+	# Height map
+	var hmap: Dictionary = data.get("height_map", {})
+	for key in hmap:
+		var parts := (key as String).split(",")
+		var cell := Vector2i(int(parts[0]), int(parts[1]))
+		terrain_height_map[cell] = int(hmap[key])
+
+	# Water cells
+	var water_arr: Array = data.get("water_cells", [])
+	for entry in water_arr:
+		var cell := Vector2i(int(entry[0]), int(entry[1]))
+		water_cells.append(cell)
+		water_set[cell] = true
+
+	print("Map loaded: %d ground, %d height cells, %d water" % [
+		ground.size(), terrain_height_map.size(), water_arr.size()])

@@ -30,3 +30,15 @@ const SHORE_TILES := {
 
 const WATER_SPARKLE_ATLAS := [Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7), Vector2i(8, 7)]
 const WATER_ANIM_SPEED := 0.4
+
+# Tile catalog for the map editor palette
+var TILE_CATALOG: Array[Dictionary] = [
+	{"name": "Grass",         "category": "terrain", "coords": GRASS},
+	{"name": "Dirt",          "category": "terrain", "coords": DIRT},
+	{"name": "Dirt Rocky",    "category": "terrain", "coords": DIRT_ROCKY},
+	{"name": "Bush",          "category": "decor",   "coords": BUSH},
+	{"name": "Rock Brown",    "category": "decor",   "coords": ROCK_BROWN},
+	{"name": "Rock Gray",     "category": "decor",   "coords": ROCK_GRAY},
+	{"name": "Water",         "category": "water",   "coords": [WATER_OPEN]},
+	{"name": "Water Boulder", "category": "water",   "coords": WATER_BOULDER},
+]
