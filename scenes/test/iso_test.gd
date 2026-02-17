@@ -81,7 +81,6 @@ func _ready() -> void:
 
 	# Re-init terrain with elevation layers now available
 	TerrainManager.init(tile_map, elevation_layers, tile_source_id)
-	TerrainManager.init_split_textures(tileset_texture)
 	TerrainManager.paint_hills()
 	TerrainManager.paint_terrain_features()
 
@@ -128,7 +127,7 @@ func _ready() -> void:
 	print("  Water: %d tiles, %d sparkle overlays" % [TerrainManager.water_cells.size(), WaterSystem.water_sparkle_sprites.size()])
 	print("  E0 sort pin: +12  E1+ sort pin: +32+8*level")
 	print("  Node count: %d" % get_tree().get_node_count())
-	print("  Controls: WASD=move, scroll=zoom, T=fast, F3=perf, F4=sort debug, F5=sort test, F6=split vis, F7=split tint")
+	print("  Controls: WASD=move, scroll=zoom, T=fast, F3=perf, F4=sort debug, F5=sort test")
 	print("  Teleport: 1=spawn, 2=h1, 3=h2, 4=h3, 5=h4, 6=h5")
 	call_deferred("_deferred_sort_validation")
 
@@ -162,10 +161,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				print("Debug sort overlay: %s" % ("ON" if DebugManager.debug_draw_node.visible else "OFF"))
 		if ke.keycode == KEY_F5 and ke.pressed and not ke.echo:
 			DebugManager.run_sort_validation()
-		if ke.keycode == KEY_F6 and ke.pressed and not ke.echo:
-			TerrainManager.toggle_split_debug()
-		if ke.keycode == KEY_F7 and ke.pressed and not ke.echo:
-			TerrainManager.toggle_split_tint()
 		# Teleport hotkeys (1-6)
 		if ke.pressed and not ke.echo and PlayerController.TELEPORT_POSITIONS.has(ke.keycode):
 			var tp: Dictionary = PlayerController.TELEPORT_POSITIONS[ke.keycode]
