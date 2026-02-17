@@ -1,1 +1,4 @@
 res://scripts/autoload/terrain_manager.gd
+res://scenes/test/iso_test.gd
+res://scripts/autoload/debug_manager.gd
+res://scripts/autoload/game_data.gd
